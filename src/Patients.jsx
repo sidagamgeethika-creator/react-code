@@ -5,6 +5,7 @@ export default function Patients() {
         fetchPatients()
     }, [])
     const [patients, setPatients] = useState([])
+    const [search, setSearch] = useState("")
     function fetchPatients() {
         axios.get("https://doc-back1.onrender.com/patients")
             .then((res) => {
@@ -12,27 +13,35 @@ export default function Patients() {
                 setPatients(res.data)
             })
     }
+    const filteredPatients=patients.filter((i)=>{
+        return i.name.toLowerCase().match(search.toLowerCase())
+    })
     return (
         <div className='container mt-3 '>
-            <div className='row row-col-1 row-cols-sm-2 row-cols-md-4 g-3 '>
+            <div className='row  my-3 '>
+                <div className='col-12 col-md-5'>
+                    <input type="text" className='form-control' placeholder='enter the text' name="name" onChange={(e) => setSearch(e.target.value)} />
+                </div>
+            </div>
+            <div className='row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3 '>
                 {
-                    patients.length == 0 ? (
+                    filteredPatients.length == 0 ? (
                         <p>NoData</p>
                     ) : (
-                        patients.map((i) =>(
+                       filteredPatients.map((i) => (
                             <div className='col' key={i.id}>
-                <div className='card p-3'>
-                    <p>PatientName:{i.name}</p>
-                    <p>Age:{i.age}</p>
-                    <p>DoctorAllocated:{i.doctor.name}</p>
-                </div>
+                                <div className='card p-3'>
+                                    <p>PatientName:{i.name}</p>
+                                    <p>Age:{i.age}</p>
+                                    <p>DoctorAllocated:{i.doctor.name}</p>
+                                </div>
+
+                            </div>
+                        ))
+                    )
+                }
 
             </div>
-            ))
-                    )
-}
-
-        </div>
-    </div >
-  )
+        </div >
+    )
 }
