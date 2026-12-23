@@ -31,9 +31,9 @@ export default function Patients() {
                        filteredPatients.map((i) => (
                             <div className='col' key={i.id}>
                                 <div className='card p-3'>
-                                    <p>PatientName:{i.name}</p>
+                                    <p>Patient Name:{i.name}</p>
                                     <p>Age:{i.age}</p>
-                                    <p>DoctorAllocated:{i.doctor.name}</p>
+                                    <p>Doctor Allocated:{i.doctor.name}</p>
                                 </div>
 
                             </div>
